@@ -1,0 +1,35 @@
+表一
+CREATE TABLE dbo.tournament_bidder
+(
+    id					INT IDENTITY(1,1) NOT NULL,
+    tournament_role_id	BIGINT NOT NULL,
+    discord_id          BIGINT,
+    discord_name        NVARCHAR(100) NOT NULL,
+    points              INT DEFAULT(0)
+);
+
+
+表二
+CREATE TABLE dbo.tournament_player
+(
+    id                  INT IDENTITY(1,1) NOT NULL,
+    tournament_role_id  BIGINT NOT NULL,
+    osu_name            NVARCHAR(100) NOT NULL,
+    seed                INT NOT NULL,
+    price               INT DEFAULT(0),
+    is_bidder           BIT DEFAULT(0),
+    is_bid              BIT DEFAULT(0),
+    bidder_id           INT,
+);
+
+表三
+CREATE TABLE dbo.tournament_biddingHistory
+(
+    id                  INT IDENTITY(1,1) NOT NULL,
+    tournament_role_id  BIGINT NOT NULL,
+    batch_number		INT NOT NULL,
+    bidder_id   BIGINT NOT NULL,
+    pickSeed            INT NOT NULL,
+    price               INT NOT NULL,
+    bidTime             TIME(7) NOT NULL
+);
